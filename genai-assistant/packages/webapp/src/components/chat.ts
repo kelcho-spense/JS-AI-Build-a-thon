@@ -39,22 +39,25 @@ export const chatDefaultOptions: ChatComponentOptions = {
   apiUrl: '',
   enablePromptSuggestions: true,
   promptSuggestions: [
-    'How to search and book rentals?',
-    'What is the refund policy?',
-    'How to contact a representative?',
+    '🐕 What should I feed my puppy?',
+    '🐱 How often should I groom my cat?',
+    '🏥 Find veterinarians near me',
+    '🎾 Training tips for my dog',
+    '💊 What vaccines does my pet need?',
+    '🏠 How to pet-proof my home?',
   ],
   messages: [],
   strings: {
-    promptSuggestionsTitle: 'Ask anything or try an example',
-    citationsTitle: 'Citations:',
-    followUpQuestionsTitle: 'Follow-up questions:',
-    chatInputPlaceholder: 'Ask me anything...',
-    chatInputButtonLabel: 'Send question',
-    assistant: 'Support Assistant',
-    user: 'You',
-    errorMessage: 'We are currently experiencing an issue.',
-    newChatButton: 'New chat',
-    retryButton: 'Retry',
+    promptSuggestionsTitle: '🐾 Ask PetPal anything or try these examples',
+    citationsTitle: 'Pet Care Resources:',
+    followUpQuestionsTitle: 'More pet questions:',
+    chatInputPlaceholder: '🐾 Ask about pet care, health, training, or find nearby services...',
+    chatInputButtonLabel: '🚀 Ask PetPal',
+    assistant: '🐾 PetPal',
+    user: 'Pet Parent',
+    errorMessage: 'Woof! Something went wrong. Please try again.',
+    newChatButton: '🆕 New Chat',
+    retryButton: '🔄 Try Again',
   },
 };
 
@@ -211,18 +214,18 @@ export class ChatComponent extends LitElement {
       <h2>${this.options.strings.promptSuggestionsTitle}</h2>
       <div class="suggestions">
         ${map(
-          suggestions,
-          (suggestion) => html`
+    suggestions,
+    (suggestion) => html`
             <button
               class="suggestion"
               @click=${async () => {
-                await this.onSuggestionClicked(suggestion);
-              }}
+        await this.onSuggestionClicked(suggestion);
+      }}
             >
               ${suggestion}
             </button>
           `,
-        )}
+  )}
       </div>
     </section>
   `;
@@ -245,13 +248,13 @@ export class ChatComponent extends LitElement {
       <div class="message-body">
         <div class="content">${message.html}</div>
         ${message.citations.length > 0
-          ? html`
+      ? html`
               <div class="citations">
                 <div class="citations-title">${this.options.strings.citationsTitle}</div>
                 ${map(message.citations, this.renderCitation)}
               </div>
             `
-          : nothing}
+      : nothing}
       </div>
       <div class="message-role">
         ${message.role === 'user' ? this.options.strings.user : this.options.strings.assistant}
@@ -287,18 +290,18 @@ export class ChatComponent extends LitElement {
             <span class="question-icon" title=${this.options.strings.followUpQuestionsTitle}>
               ${unsafeSVG(questionSvg)} </span
             >${map(
-              questions,
-              (question) => html`
+        questions,
+        (question) => html`
                 <button
                   class="question animation"
                   @click=${async () => {
-                    await this.onSuggestionClicked(question);
-                  }}
+            await this.onSuggestionClicked(question);
+          }}
                 >
                   ${question}
                 </button>
               `,
-            )}
+      )}
           </div>
         `
       : nothing;
@@ -308,8 +311,8 @@ export class ChatComponent extends LitElement {
       <button
         class="button new-chat-button"
         @click=${() => {
-          this.onNewChatClicked();
-        }}
+      this.onNewChatClicked();
+    }}
         title=${this.options.strings.newChatButton}
         .disabled=${this.messages?.length === 0 || this.isLoading || this.isStreaming}
       >
@@ -322,8 +325,8 @@ export class ChatComponent extends LitElement {
           .value=${this.question}
           autocomplete="off"
           @input=${(event) => {
-            this.question = event.target.value;
-          }}
+      this.question = event.target.value;
+    }}
           @keypress=${this.onKeyPressed}
           .disabled=${this.isLoading}
         ></textarea>
@@ -346,8 +349,8 @@ export class ChatComponent extends LitElement {
         ${this.options.enablePromptSuggestions &&
         this.options.promptSuggestions.length > 0 &&
         this.messages.length === 0
-          ? this.renderSuggestions(this.options.promptSuggestions)
-          : nothing}
+        ? this.renderSuggestions(this.options.promptSuggestions)
+        : nothing}
         <div class="messages">
           ${repeat(parsedMessages, (_, index) => index, this.renderMessage)} ${this.renderLoader()}
           ${this.hasError ? this.renderError() : nothing}

@@ -1,87 +1,113 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="description" content="AI Chat with Enterprise Data" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <title>AI Chat with Enterprise Data</title>
-    <style>
-      :root {
-        --azc-primary: #07c;
-        --azc-bg: #eee;
-        --azc-border-radius: 16px;
-      }
-      html,
-      body {
-        font-size: 16px;
-        margin: 0;
-        background: var(--azc-bg);
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-        height: 100%;
-      }
-      nav {
-        display: flex;
-        flex: 0 1 auto;
-        background: #333;
-        color: #fff;
-        padding: 16px;
-        font-family:
-          'Segoe UI',
-          -apple-system,
-          BlinkMacSystemFont,
-          Roboto,
-          'Helvetica Neue',
-          sans-serif;
-        font-size: 1.25rem;
-        align-items: center;
 
-        & img {
-          height: 32px;
-          margin-right: 0.5em;
-        }
-      }
-      main {
-        container-type: size;
-        flex: 1;
-        position: relative;
-        display: flex;
-      }
-      azc-chat {
-        flex: 1;
-        max-width: 1024px;
-        margin: 0 auto;
-      }
-    </style>
-  </head>
-  <body>
-    <nav>
-      <img src="/favicon.png" alt="" />
-      AI Chat with Enterprise Data
-    </nav>
-    <main>
-      <azc-history id="chatHistory"></azc-history>
-      <azc-chat id="chat"></azc-chat>
-    </main>
-    <script type="module" src="/src/index.ts"></script>
-    <script>
-      // Generate a unique ID and store it in local storage
-      const userId = localStorage.getItem('userId') || crypto.randomUUID();
-      localStorage.setItem('userId', userId);
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="PetPal - Your AI Pet Care Assistant" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <title>PetPal - Your AI Pet Care Assistant</title>
+  <style>
+    :root {
+      --azc-primary: #8B5A3C;
+      --azc-secondary: #F4A460;
+      --azc-accent: #FF6B6B;
+      --azc-bg: #FFF8DC;
+      --azc-border-radius: 20px;
+      --azc-paw-color: #D2691E;
+    }
 
-      window.chatHistory.userId = userId;
-      window.chatHistory.addEventListener('loadSession', (e) => {
-        const { id, messages } = e.detail;
-        window.chat.sessionId = id;
-        window.chat.messages = messages;
-      });
+    html,
+    body {
+      font-size: 16px;
+      margin: 0;
+      background: var(--azc-bg);
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+    }
 
-      window.chat.userId = userId;
-      window.chat.addEventListener('messagesUpdated', () => {
-        window.chatHistory.refresh();
-      });
-    </script>
-  </body>
+    nav {
+      display: flex;
+      flex: 0 1 auto;
+      background: #333;
+      color: #fff;
+      padding: 16px;
+      font-family:
+        'Segoe UI',
+        -apple-system,
+        BlinkMacSystemFont,
+        Roboto,
+        'Helvetica Neue',
+        sans-serif;
+      font-size: 1.25rem;
+      align-items: center;
+
+      & img {
+        height: 32px;
+        margin-right: 0.5em;
+      }
+    }
+
+    main {
+      container-type: size;
+      flex: 1;
+      position: relative;
+      display: flex;
+    }
+
+    azc-chat {
+      flex: 1;
+      max-width: 1024px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <img src="/favicon.png" alt="PetPal Logo" />
+    🐾 PetPal - Your AI Pet Care Assistant
+  </nav>
+  <main>
+    <azc-history id="chatHistory"></azc-history>
+    <div style="max-width: 1024px; margin: 0 auto; padding: 0 1rem;">
+      <pet-care-tools id="petTools"></pet-care-tools>
+    </div>
+    <azc-chat id="chat"></azc-chat>
+  </main>
+  <script type="module" src="/src/index.ts"></script>
+  <script>
+    // Generate a unique ID and store it in local storage
+    const userId = localStorage.getItem('userId') || crypto.randomUUID();
+    localStorage.setItem('userId', userId);
+
+    window.chatHistory.userId = userId;
+    window.chatHistory.addEventListener('loadSession', (e) => {
+      const { id, messages } = e.detail;
+      window.chat.sessionId = id;
+      window.chat.messages = messages;
+    });
+
+    window.chat.userId = userId;
+    window.chat.addEventListener('messagesUpdated', () => {
+      window.chatHistory.refresh();
+    });
+
+    // Connect pet tools with chat
+    window.petTools.addEventListener('toolSelected', (e) => {
+      const { prompt } = e.detail;
+      window.chat.question = prompt;
+      // Trigger the chat automatically
+      window.chat.onSendClicked();
+    });
+
+    window.petTools.addEventListener('petProfileUpdated', (e) => {
+      console.log('Pet profile updated:', e.detail.profile);
+      // You could send this to your backend for personalized responses
+    });
+  </script>
+</body>
+
 </html>
